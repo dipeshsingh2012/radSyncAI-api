@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+coverage/
+docker-compose.override.yml
+dist-build/

@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  role      Role     @default(RADIOLOGIST)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+enum Role {
+  RADIOLOGIST
+  TECHNICIAN
+  ADMIN
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  clinicianId  String
+  action       String
+  resourceType String?
+  resourceId   String?
+  outcome      String
+  timestamp    DateTime @default(now())
+  metadata     Json?
+
+  @@map("audit_logs")
+}
